@@ -1,0 +1,58 @@
+spring:
+  config:
+    import: optional:file:.env.properties # 导入环境变量参数进入spring中
+
+  main:
+    web-application-type: none
+
+############################ Redis 配置
+  data:
+    ##### redis相关配置
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      username:
+      password: 123456
+
+
+
+############################ AI 大模型相关配置
+  ai:
+
+    #### 向量存储配置
+    vectorstore:
+      redis:
+        initialize-schema: true # 是否初始化所需的架构
+        index-name: custom-index # 存储向量的索引名称
+        prefix: custom-prefix  # Redis 键的前缀
+
+
+    #### 选择启动的模型
+    model:
+      chat: zhipuai # 指定使用的文本模型
+      embedding: zhipuai # 指定使用的向量模型， 默认使用，值只要不是"zhipuai"就不生效
+      image: none # 指定使用的图像模型，默认使用，值只要不是"zhipuai"就不生效
+
+
+    ########### zhipuai 模型配置
+    zhipuai:
+      #### 向量模型 相关配置。参考：https://docs.bigmodel.cn/cn/guide/models/embedding/embedding-3
+      embedding:
+        api-key: ${ZHIPUAI_API_KEY}
+        options:
+          model: embedding-3 # 使用的大模型
+          dimensions: 2048 # 可选值：256、512、1024（默认）或2048。 模型为embedding-3时默认值为2048
+
+      #### 文本模型 相关配置，参考：https://docs.bigmodel.cn/cn/guide/models/text/glm-4.6
+      chat:
+        base-url: https://open.bigmodel.cn/api/paas
+        api-key: ${ZHIPUAI_API_KEY}
+        options:
+          model: glm-4.5-air
+          do_sample: true # 是一个布尔值（true 或 false），用于决定是否对模型的输出进行采样
+          max_tokens: 512 # 单次调用生成的最大 token 数。 通常 1 个令牌约等于 0.75 个英文单词或 1.5 个中文字符。
+          temperature: 0.5 # （温度）参数控制着模型输出的随机性。 较低的值 (如 0.2): 概率分布更“尖锐”，输出更具确定性、更保守。
+          user: chat_admin_springai_02 # 指定一个用户名称，便于统计观察
+          #top-p: 0.8 # （核采样）通过从累积概率超过阈值的最小 token 集合中进行采样来控制多样性. 不建议同时修改 temperature 和 top_p
+
+

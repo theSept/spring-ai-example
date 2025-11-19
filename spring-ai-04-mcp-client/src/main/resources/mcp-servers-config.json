@@ -1,0 +1,9 @@
+{
+  "mcpServers":
+  {
+    "gaode-map":
+    {
+      "url": "https://open.bigmodel.cn/api/mcp-broker/proxy/gaode-map/mcp?Authorization=${ZHIPUAI_API_KEY}"
+    }
+  }
+}

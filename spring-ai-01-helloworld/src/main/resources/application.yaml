@@ -1,0 +1,21 @@
+spring:
+  config:
+    import: optional:file:.env.properties
+  ai:
+    deepseek:
+      api-key: ${DEEPSEEK_API_KEY}
+      base-url: https://api.deepseek.com
+      chat:
+        enabled: true
+        options:
+          temperature: 0.1 # 温度 0~1
+          max-tokens: 500  # 单词回复最大的token
+          model: deepseek-chat
+
+
+    tools:
+      observations:
+        include-content: true # 将工具调用内容纳入观察中。true或false(默认)
+
+
+#  port: 8081

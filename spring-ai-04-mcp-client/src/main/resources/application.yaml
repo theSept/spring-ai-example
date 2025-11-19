@@ -1,0 +1,47 @@
+spring:
+  config:
+    import: file:.env.properties # 导入环境变量
+
+  main:
+    web-application-type: none # 指定不是web应用程序
+
+  ###### AI相关配置
+  ai:
+
+    ### MCP Client 配置
+    mcp:
+      client:
+        ######  通用属性
+        enabled: true # 启用/禁用 MCP 客户端
+        name: spring-ai-mcp-client-01 # MCP 客户端实例的名称
+        version: 1.0.0
+        initialized: true # 是否在创建时初始化客户端
+        request-timeout: 40s # MCP 客户端请求的超时时间(秒)
+        type: SYNC # 客户端类型（同步或异步）。所有客户端必须是同步或异步；不支持混合
+        root-change-notification: true # 为所有客户端启用/禁用根更改通知
+        toolcallback:
+          enabled: true # 启用/禁用 MCP 工具回调与 Spring AI 工具执行框架的集成
+
+        ## sse: 服务器发送事件 (Server-Sent Events) 传输
+        sse:
+          connections:
+            # 添加天气服务，参考 spring-ai-05-mcp-server（MCP-server端）
+            weather-server:
+              url: http://localhost:8082
+
+
+        ## Stdio:标准 I/O 传输 ，适用于本地命令行工具调用，不依赖网络
+        #stdio:
+        #  servers-configuration: classpath:/mcp-servers-config.json # 引入的MCP-service配置文件
+
+
+    ## 使用的大模型配置
+    deepseek:
+      api-key: ${DEEPSEEK_API_KEY}
+      base-url: https://api.deepseek.com
+      chat:
+        enabled: true
+        options:
+          temperature: 0.1 # 温度 0~1
+          max-tokens: 500  # 单词回复最大的token
+          model: deepseek-chat

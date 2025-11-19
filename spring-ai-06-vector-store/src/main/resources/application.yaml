@@ -1,0 +1,54 @@
+spring:
+  config:
+    import: optional:file:.env.properties # 导入环境变量参数进入spring中
+
+  main:
+    web-application-type: none  # 指定不是web应用程序
+
+  data:
+    ##### redis相关配置
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      username:
+      password: 123456
+
+
+  ################## AI 大模型相关配置
+  ai:
+    ################ 向量存储配置
+    vectorstore:
+      redis:
+        initialize-schema: true # 是否初始化所需的架构
+        index-name: custom-index # 存储向量的索引名称
+        prefix: custom-prefix  # Redis 键的前缀
+
+
+    ## 选择启动的模型
+    model:
+      chat: deepseek # 指定使用的文本模型
+      embedding: zhipuai # 指定使用的向量模型， 默认使用，值只要不是"zhipuai"就不生效
+      image: none # 指定使用的图像模型，默认使用，值只要不是"zhipuai"就不生效
+
+
+    ## deepseek 模型配置
+    deepseek:
+      api-key: ${DEEPSEEK_API_KEY}
+      base-url: https://api.deepseek.com
+      chat:
+        enabled: true
+        options:
+          temperature: 0.1 # 温度 0~1
+          max-tokens: 500  # 单词回复最大的token
+          model: deepseek-chat
+
+
+    ###### zhipuai 模型配置
+    zhipuai:
+      # 向量模型 相关配置。参考：https://docs.bigmodel.cn/cn/guide/models/embedding/embedding-3
+      embedding:
+        api-key: ${ZHIPUAI_API_KEY}
+        options:
+          model: embedding-3 # 使用的大模型
+          dimensions: 1024 # 可选值：256、512、1024（默认）或2048。 模型为embedding-3时默认值为2048
+
